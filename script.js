@@ -41,6 +41,7 @@ function showQuote(q) {
   current = q;
   quoteTextEl.classList.remove('error');
   quoteTextEl.textContent = q.quote;
+  quoteTextEl.classList.add('quoted');
   authorEl.textContent = q.author;
   const text = encodeURIComponent(format(q));
   $('telegram').href = `https://t.me/share/url?url=${encodeURIComponent(location.href)}&text=${text}`;
@@ -53,6 +54,7 @@ async function loadQuote() {
   $('status').textContent = '';
   quoteTextEl.textContent = 'Загрузка…';
   authorEl.textContent = '—';
+  quoteTextEl.classList.remove('quoted', 'error');
   try {
     const category = $('category').value;
     if (category === 'all') {
@@ -79,6 +81,7 @@ async function loadDaily() {
     const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
     const q = list[day % list.length];
     $('day-text').textContent = q.quote;
+    $('day-text').classList.add('quoted');
     $('day-author').textContent = q.author;
   } catch (error) {
     console.error(error);
@@ -90,15 +93,20 @@ function makeItem(q, label, onClick) {
   const li = document.createElement('li');
   const p = document.createElement('p');
   const btn = document.createElement('button');
-  p.textContent = format(q);
+  p.textContent = q.quote;
+  p.className = 'quoted';
+  const author = document.createElement('small');
+  author.textContent = q.author;
   btn.type = 'button';
   btn.textContent = label;
   btn.addEventListener('click', onClick);
-  li.append(p, btn);
+  btn.className = label === 'Удалить' ? 'delete' : 'open';
+  li.append(p, author, btn);
   return li;
 }
 
 function renderFavorites() {
+  $('count').textContent = favorites.length;
   $('favorites').replaceChildren(...favorites.map((q) =>
     makeItem(q, 'Удалить', () => {
       favorites = favorites.filter((f) => f.quote !== q.quote);
@@ -154,5 +162,8 @@ $('copy').addEventListener('click', async () => {
 });
 
 renderFavorites();
+loadQuote();
+loadDaily();
+
 loadQuote();
 loadDaily();
