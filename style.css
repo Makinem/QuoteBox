@@ -185,11 +185,3 @@ li button {
     font-size: 1.3rem;
   }
 }
-
-.figma-wrap iframe {
-  display: block;
-  width: 100%;
-  height: 450px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
