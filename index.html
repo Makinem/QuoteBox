@@ -3,57 +3,115 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Генератор случайных цитат</title>
-  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600&display=swap" rel="stylesheet">
+  <title>QuoteBox — Генератор случайных цитат</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Генератор случайных цитат</h1>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-badge">“”</span>
+        <span>QuoteBox</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#day-section">Цитата дня</a>
+        <a href="#search-section">Поиск</a>
+        <a href="#favorites-section">Избранное</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="card">
-      <h2>Цитата дня</h2>
-      <p id="day-text">Загрузка…</p>
-      <p id="day-author" class="author"></p>
-    </section>
-
-    <section class="card">
-      <label for="category">Категория</label>
-      <select id="category">
-        <option value="all">Все</option>
-        <option value="motivation">Мотивация</option>
-        <option value="love">Любовь</option>
-        <option value="life">Жизнь</option>
-        <option value="success">Успех</option>
-        <option value="philosophy">Философия</option>
-      </select>
-      <figure aria-live="polite">
-        <p id="quote-text">Загрузка…</p>
-        <p id="quote-author" class="author">—</p>
-      </figure>
-      <button id="btn" type="button">Новая цитата</button>
-      <div class="row">
-        <button id="save" type="button">В избранное</button>
-        <button id="copy" type="button">Копировать</button>
-        <a id="telegram" target="_blank" rel="noopener">Telegram</a>
-        <a id="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
-        <a id="twitter" target="_blank" rel="noopener">X</a>
+  <div class="container">
+    <section class="hero">
+      <p class="eyebrow">— Генератор случайных цитат</p>
+      <div class="hero-grid">
+        <h1>Слова, которые остаются.</h1>
+        <p class="hero-sub">Находите новые цитаты и сохраняйте те, к которым хочется вернуться.</p>
       </div>
-      <p id="status" role="status"></p>
     </section>
 
-    <section class="card">
-      <h2>Поиск цитат</h2>
-      <input id="search" type="search" placeholder="Автор или слово, например Einstein" aria-label="Поиск по автору или слову">
-      <p id="search-info"></p>
-      <ul id="results"></ul>
-    </section>
+    <main>
+      <div class="featured-grid">
+        <section class="card card--dark" aria-label="Случайная цитата">
+          <div>
+            <div class="card-top">
+              <span class="tag"><span class="tag-dot"></span>Случайная цитата</span>
+              <div class="category-box">
+                <label for="category">Категория:</label>
+                <select id="category">
+                  <option value="all">Все</option>
+                  <option value="motivation">Мотивация</option>
+                  <option value="love">Любовь</option>
+                  <option value="life">Жизнь</option>
+                  <option value="success">Успех</option>
+                  <option value="philosophy">Философия</option>
+                </select>
+              </div>
+            </div>
 
-<section class="card">
-      <h2>Избранное</h2>
-      <ul id="favorites"></ul>
-    </section>
-  </main>
+            <figure aria-live="polite">
+              <p id="quote-text">Загрузка…</p>
+              <p id="quote-author" class="author">—</p>
+            </figure>
+          </div>
+
+          <div>
+            <div class="actions-main">
+              <button id="btn" type="button">Новая цитата</button>
+              <button id="save" type="button">В избранное</button>
+              <button id="copy" type="button">Копировать</button>
+            </div>
+
+            <div class="share-bar">
+              <span>Поделиться</span>
+              <div class="row">
+                <a id="telegram" target="_blank" rel="noopener">Telegram</a>
+                <a id="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+                <a id="twitter" target="_blank" rel="noopener">X</a>
+              </div>
+            </div>
+            <p id="status" role="status"></p>
+          </div>
+        </section>
+
+        <section id="day-section" class="card card--lavender">
+          <div>
+            <span class="eyebrow">Каждый день</span>
+            <h2>Цитата дня</h2>
+            <p id="day-text">Загрузка…</p>
+            <p id="day-author"></p>
+          </div>
+        </section>
+      </div>
+
+      <div class="bottom-grid">
+        <section id="search-section" class="card">
+          <h2>Поиск цитат</h2>
+          <p class="card-desc">Введите имя автора или слово на английском.</p>
+          <input id="search" type="search" placeholder="Например, hidden depths" aria-label="Поиск по автору или слову">
+          <p id="search-info"></p>
+          <ul id="results"></ul>
+        </section>
+
+        <section id="favorites-section" class="card">
+          <h2>Избранное</h2>
+          <p class="card-desc">Цитаты, к которым хочется вернуться.</p>
+          <ul id="favorites"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <strong>QuoteBox</strong>
+      <span>Источник цитат — DummyJSON Quotes API</span>
+    </div>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
