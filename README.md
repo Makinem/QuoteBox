@@ -3,9 +3,9 @@
 Минималистичное и адаптивное веб-приложение на чистом **HTML5, CSS3 и Vanilla JavaScript** (без сторонних библиотек) с использованием **DummyJSON Quotes API**.
 
 ## Ссылки на проект
-- **Живой сайт (GitHub Pages):** [Открыть QuoteBox](ССЫЛКА_НА_САЙТ)
-- **Дизайн-макет (Figma):** [Открыть макет в Figma](ССЫЛКА_НА_FIGMA)
-- **Презентация:** [Открыть презентацию (PDF)](ССЫЛКА_НА_ПРЕЗЕНТАЦИЮ)
+- **Живой сайт (GitHub Pages):** [Открыть QuoteBox](https://makinem.github.io/QuoteBox/#)
+- **Дизайн-макет (Figma):** [Открыть макет в Figma](https://www.figma.com/design/mU0cLK2f75cBwBLQEzGmCd/Untitled?node-id=0-1&t=9TqaG5kxscQS1z5I-1)
+- **Презентация:** [Открыть презентацию (PDF)](https://drive.google.com/file/d/1Ix5DurlIhUp5NSQryHp6WGfixq0Xo90f/view?usp=drive_link)
 
 ## Основные возможности
 - **Генерация цитат:** случайная цитата с указанием автора через API.
